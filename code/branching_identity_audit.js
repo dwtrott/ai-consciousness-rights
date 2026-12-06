@@ -57,6 +57,6 @@ function run(){
   // Either direct edge or two-edge path: empty intersection, guaranteed reach.
   const c=edge(0,2);
   assert(at(rel[c][0],0,2)&&at(rel[a|b][0],0,2)&&!at(rel[0][0],0,2),"correlated lower loose");
-  return {vertices:n,complete_graphs:rel.length,partial_logs:logs,completion_visits:completions,pairwise_endpoint_checks:logs*2*2*n*n,fixture_assertions:7+2,all_assertions:"passed"};
+  return {vertices:n,complete_graphs:rel.length,partial_logs:logs,completion_visits:completions,pairwise_endpoint_checks:logs*2*2*n*n,fixture_assertions:8,all_assertions:"passed"};
 }
 console.log(JSON.stringify(run(), null, 2));
