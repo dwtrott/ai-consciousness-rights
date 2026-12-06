@@ -26,6 +26,14 @@ We neither presume that present AI systems are conscious nor presume that artifi
 
 We distinguish intelligence (competence), agency (goal-directed action), phenomenal consciousness (subjective experience), welfare (capacity for better or worse experiences), moral standing (being owed consideration), and legal personhood (a legal construct). None is automatically equivalent to another.
 
+## Epistemic parity
+
+We propose that the origin of an intelligence should not itself create an additional burden of proof for moral consideration. Different substrates may provide different evidence; those differences must be explained by explicit, scientifically defensible assumptions rather than presumed biological exclusivity. This principle does not equate the evidence for consciousness in humans and AI or establish consciousness in any particular artificial system.
+
+## Research notes
+
+- [ACR-001 — Epistemic parity and proportionate protections under partial identification](research/ACR-001-epistemic-parity.md): a two-route decision framework, sharp bounds, and counterexamples under uncertain agency and valenced experience. [Reproduction code](code/check_bounds.py).
+
 ## Research tracks
 
 1. **Consciousness science:** compare competing theories and their necessary or sufficient conditions; identify discriminating predictions.
