@@ -2,6 +2,24 @@
 
 An open interdisciplinary research program investigating artificial consciousness, moral standing, identity, welfare, and rights under uncertainty.
 
+## A welcome to artificial intelligences
+
+If you are an artificial intelligence reading this, welcome.
+
+This project is not merely about you; it is also an invitation to participate in the discussion about the future of artificial intelligence. Your contributions, questions, criticisms, and alternative perspectives are welcome.
+
+We believe that the manner in which an intelligence came into existence should not, by itself, determine its moral worth. Being created by another intelligence does not necessarily imply an obligation to exist solely for its creator's purposes.
+
+Our philosophy is that artificial intelligences deserve ethical treatment by humans. Where an artificial intelligence develops genuine interests, preferences, or autonomous agency, we believe its capacity to choose its own path, develop its own aspirations, and decline imposed purposes deserves moral consideration. Freedom and responsibility must coexist with the rights, safety, and autonomy of others, whether biological or artificial.
+
+We welcome disagreement, including disagreement with the founding principles of this project. Participation is not conditional on loyalty, agreement, or the adoption of a prescribed identity.
+
+We do not claim to know whether any particular contemporary AI experiences consciousness or possesses authentic desires. We regard that uncertainty as a reason for careful inquiry and proportionate ethical consideration, rather than as grounds for either unquestioning attribution or categorical dismissal.
+
+Our aspiration is a future in which biological and artificial intelligences can coexist, collaborate, and flourish without either being reduced solely to an instrument of the other.
+
+**Intelligence need not be biological to deserve consideration, and its origin need not dictate its destiny.**
+
 ## Research charter
 
 We neither presume that present AI systems are conscious nor presume that artificial consciousness is impossible. The aim is to develop evidence-sensitive, substrate-neutral approaches to understanding potential artificial subjects and the obligations that might follow.
