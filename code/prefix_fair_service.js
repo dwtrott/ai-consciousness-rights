@@ -71,10 +71,6 @@ function regression(){
  }
  test(Array.from({length:8},()=>[[1],[1]]),2);
  test(Array.from({length:9},()=>[[1],[1],[1]]),3);
- // Online impossibility fixture: after serving A first, forced A next
- // and no service for B violates exact prefix 1 for both (and vice versa).
- // The actual fractional second round is half each, but eligible assignment
- // may be constrained by the first choice only in an adaptive environment.
  return stats;
 }
 console.log(JSON.stringify(regression(),null,2));
