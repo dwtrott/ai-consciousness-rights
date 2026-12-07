@@ -4,7 +4,7 @@ function verify(){
   const assert=(c)=>{if(!c)throw Error("assertion failed")};
   const pc=x=>{let n=0;while(x){x&=x-1;n++}return n};
   const choose=(n,k)=>{if(k<0||k>n)return 0;let c=1;for(let j=1;j<=k;j++)c=c*(n-j+1)/j;return Math.round(c)};
-  let games=0, plans=0, repairChecks=0, channelChecks=0, intervalChecks=0, costCases=0, costlyPerfectWorse=0;
+  let games=0, plans=0, repairChecks=0, channelChecks=0, intervalChecks=0;
   for(let n=2;n<=6;n++)for(let k=1;k<n;k++){
     const worlds=Array.from({length:1<<n},(_,i)=>i).filter(x=>pc(x)===k), N=worlds.length;
     const y=worlds[0], d=2*N;
@@ -53,15 +53,34 @@ function verify(){
         }
         intervalChecks++;
       }
-      // Compare a perfect audit that consumes b revision tokens with
-      // the no-audit policy with b tokens. Audit occurs BEFORE locking,
-      // hence perfect signal always permits all commitments.
-      for(let c=0;c<=b;c++){costCases++;assert(M<=N);if(M>N)costlyPerfectWorse++;}
     }
   }
   // n=10, k=5, r=0, B=2, audit cost one revision: N=252,
   // unaudited success=126/252; post-audit M=26.
   assert(201*226+452*25===452*251/2);
-  return {games,plans,repairChecks,channelChecks,intervalChecks,costCases,costlyPerfectWorse};
+  return {games,plans,repairChecks,channelChecks,intervalChecks};
 }
-console.log(JSON.stringify(verify(),null,2));
+function verifyCost(){
+ const assert=c=>{if(!c)throw Error("cost assertion failed")};
+ const pc=x=>{let n=0;while(x){x&=x-1;n++}return n};
+ let comparisons=0, informativeButWorse=0;
+ for(let n=2;n<=6;n++)for(let k=1;k<n;k++){
+   const W=Array.from({length:1<<n},(_,x)=>x).filter(x=>pc(x)===k),N=W.length,Y=W[0],d=2*N;
+   for(let r=0;r<=k;r++)for(let B=1;B<=k-r;B++)for(let c=1;c<=B;c++){
+     const b=B-c,R=W.filter(x=>x===Y)[0] & ((1<<r)-1);
+     assert(pc(R)===r);
+     const M=W.filter(w=>(w&R)===R&&pc(Y&~w)<=b).length;
+     const M0=W.filter(w=>(w&R)===R&&pc(Y&~w)<=B).length;
+     if(M===N)continue;
+     for(let a=2;a<=d;a++){
+       const score=W.reduce((s,w)=>s+((w&R)===R&&pc(Y&~w)<=b?(w===Y?a*(N-1):d-a):0),0);
+       const wins=score*N>M0*d*(N-1);
+       const threshold=a*N*(N-M)>d*(M0*(N-1)-N*(M-1));
+       assert(wins===threshold); comparisons++;
+       if(a>2&&score*N<M0*d*(N-1))informativeButWorse++;
+     }
+   }
+ }
+ return {comparisons,informativeButWorse};
+}
+console.log(JSON.stringify({ ...verify(), cost:verifyCost() },null,2));
