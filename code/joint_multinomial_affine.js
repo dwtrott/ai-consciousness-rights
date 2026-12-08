@@ -112,7 +112,7 @@ const fixtures=[
  ["selective",[[0,0,200],[171,9,720],[191,34,675]],4,4000],
  ["selective x4",[[0,0,800],[684,36,2880],[764,136,2700]],16,16000],
  ["zero-reference",[[0,0,2000]],0,4000],
- ["new asymmetric",[[0,0,100],[288,32,480],[530,70,500]],10,4000]
+ ["unequal strata",[[0,0,100],[288,32,480],[530,70,500]],10,4000]
 ];
 const out=[];for(const [name,a,e,M] of fixtures)for(const G of [null,1,4])out.push({name,G,...cert([a,a],e,M,G)});
 return {tests:tests(),fixtures:out};
