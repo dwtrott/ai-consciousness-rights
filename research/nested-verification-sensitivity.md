@@ -67,7 +67,7 @@ It is strictly positive iff Gamma<92/17 (~5.4118). Unrestricted verification sel
 
 The last row illustrates a second vulnerability: just two adverse reference errors across the 40 completed labels (5% pooled conditional cap, B=.02 on the two normalized arms) erase a strict positive certificate. In the continuous model symmetry and convexity imply a minimizer uses one error in each arm; x=.15, u=.80, z=.80*3/7 in each arm, giving 2*(.15+.80*3/7)-1=-1/70. The finite-frame lattice gives exactly zero instead. These numbers are deliberately synthetic, not prevalence or accuracy estimates for real AI.
 
-A third negative result: exact finite populations do not always admit a continuous-model feasible point. With q=3,m=2,y=1, Gamma=1 and zero reference errors, the sole unverified unit would require z=1/2, so the integer identified set is empty. One allowed reference error makes integer solutions possible (all zero or all one), despite the continuous optimum at zero errors. Do not round continuous optima and call them exact finite-population certificates.
+A third negative result: continuous-model feasibility does not imply feasibility on the exact finite-population lattice. With q=3,m=2,y=1, Gamma=1 and zero reference errors, the sole unverified unit would require z=1/2, so the integer identified set is empty. One allowed reference error makes integer solutions possible (all zero or all one), despite the continuous optimum at zero errors. Do not round continuous optima and call them exact finite-population certificates.
 
 ## 4. Reproducible integer solver
 
