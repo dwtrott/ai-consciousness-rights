@@ -1,0 +1,64 @@
+# Exact finite attainment of the transfer-uncertainty floor
+
+2026-12-12 | Q4/Q6, with Q2/Q3/Q5 implications. Human-directed research charter and request; OpenAI GPT-6.2 (serving build unknown), automated mathematical derivation, native Python/SymPy/SciPy exploratory calculations, exact BigInt interval verification in V8, public literature retrieval and GitHub connector.
+
+## Scope and prior work
+
+Inspected main fffb5d3832c4b541876600ebcbb30cab9d4f6dbe (126 recursive entries, untruncated), README, AGENTS, OPEN-QUESTIONS, issue collection (four PR entries, no standalone open issue), four open PR summaries and full filename inventories (#53–56), and the full transfer-floor and finite-certificate notes on #56 at e49aa185cc5542523207dc1cecfcbd070162376f. This resolves the exact finite-attainment question from the latter note. Existing operational indicator and provenance work is not replaced.
+
+Primary author/publisher abstract material consulted December 12: Montiel Olea, Qiu and Stoye, [Decision Theory for Treatment Choice Problems with Partial Identification](https://doi.org/10.1093/restud/rdag015) (2026), randomized rules and identification uncertainty in Gaussian experiments; their [Asymptotics for Treatment Choice with Partial Identification](https://arxiv.org/abs/2608.09027) (2026), joint sampling and identification uncertainty; Butlin et al., [Consciousness in Artificial Intelligence](https://arxiv.org/abs/2308.08708) (2023), theory-derived computational indicators; Butlin and Lappas, [Principles for Responsible AI Consciousness Research](https://arxiv.org/abs/2501.07290) (2025), research and communication standards. This is targeted abstract-level review, not a systematic priority search. Polynomial approximation, likelihood-ratio ordering and randomized decisions under partial identification are established. No general mathematical novelty or priority claim.
+
+## 1. Contract
+
+Retain the earlier eight-read benchmark C=4,D=5,K=3,L=2 with fixed hidden errors and faults, private permutations, mandatory clean certification, perfect clearing of correct records and a history-conditional residual miss ceiling q. The least favorable surviving channel is independent Bernoulli(q). The previous pointwise dominance certificate (101 histograms) reduces arbitrary admissible audit shapes to mixtures of A and B; this contribution depends on that certificate rather than re-enumerating it. Separately funded reference trials are iid Bernoulli(r) on exactly labeled operational errors, independent of target truth and faults conditional on parameters; |r-q|<=e, with e externally justified. No target side information. Regret relative to the q-informed eight-read optimum is measured in probability units.
+
+Write d(q)=q(1-q)^2(2q-1)/20. Let m(r),p(r) be maxima of (-d)_+ and d_+ over the clipped reference interval [r-e,r+e]. For a count policy w_s in [0,1], W(r)=sum_s w_s binom(n,s) r^s(1-r)^(n-s). Its worst regret is max_r max(m(r)(1-W(r)),p(r)W(r)). The exact-reference floor is T=max_r mp/(m+p), with zero when both vanish. All finite experiments have value at least T. Earlier work gives T=0 at e=0 and saturation at e>=sqrt(17)/16.
+
+## 2. Exact finite attainment for every positive transfer radius
+
+Theorem: for each fixed e>0, there exists a finite n such that T_n(e)=T(e). Above saturation a constant policy suffices with n=0. Below saturation the following proof establishes existence, not a useful uniform sample bound.
+
+Let 0<e<sqrt(17)/16. On J=(1/2-e,1/2+e), both sign maxima are positive; outside J at most one is positive. Within J, m is constant M when r-e<=q_- and otherwise -d(r-e); p is constant P when r+e>=q_+ and otherwise d(r+e), where q_±=(7±sqrt(17))/16. Each active polynomial is a positive product of affine factors (with multiplicity) on its relevant domain. Its logarithm has strictly negative second derivative, hence its reciprocal has strictly positive second derivative. The plateaus join with zero derivative, so 1/m and 1/p are convex and continuously differentiable on J. The two plateaus cannot overlap below saturation. Thus F=1/m+1/p is strictly convex, diverges at both ends of J and has a unique interior minimizer r*. At r* neither term can be on a plateau (including its endpoint), since the derivative of the other would be strictly nonzero. Therefore F is smooth there with F''(r*)>0. T=1/F(r*).
+
+The feasible interval for an exact-floor choice probability is [a(r),b(r)], where a=max(0,1-T/m) if m>0, else 0, and b=min(1,T/p) if p>0, else 1. These functions are continuous, a<=b, and equality holds only at r*. At r* both bounds are strictly between zero and one and smooth. In a neighborhood of r* their gap is T F(r)-1, with a quadratic zero. By compactness there is a constant c>0 such that b-a>=c(r-r*)^2 throughout [0,1]. The midpoint f=(a+b)/2 is strictly between 0 and 1 everywhere (T>0), and smooth near r*. The function
+    h(r) = [f(r)-f(r*)-f'(r*)(r-r*)]/(r-r*)^2
+extends continuously at r* by Taylor's theorem. Approximate h uniformly by a polynomial H with error less than c/4, using the classical polynomial approximation theorem (or Bernstein approximation). Then
+    Q(r)=f(r*)+f'(r*)(r-r*)+(r-r*)^2 H(r)
+lies inside [a,b] everywhere, touching both at r*. By additionally choosing the approximation error smaller than half the uniform distance of f from {0,1}, Q is strictly inside (0,1) on the compact interval.
+
+A fixed polynomial Q(r)=sum_j A_j r^j has degree-n Bernstein coefficients sum_j A_j (k)_j/(n)_j for n>=deg Q, with falling factorials, zero when k<j. These converge uniformly in k to Q(k/n): for fixed j the factorial ratio differs from (k/n)^j by O(1/n), uniformly for 0<=k<=n, by expanding the finite products. Consequently for sufficiently large finite n all coefficients lie in [0,1]. They define an admissible count policy whose expected action is Q and whose regret is exactly T. Ignoring further trials preserves attainment. This proof is analytical, not extrapolated from the specific numerical benchmark.
+
+Negative result: the minimum attaining sample size is unbounded as e tends to zero from above. For any fixed n, T_n(0)>0: a zero-regret rule requires W(r)=1 on (0,1/2) and W(r)=0 on (1/2,1), impossible for a polynomial (compactness guarantees a minimizing rule). Since T_n(e)>=T_n(0) and T(e) tends to zero, no fixed n can attain the floor for arbitrarily small e. At e=0 no finite n attains it. This does not establish a growth rate, or that a monotone policy always attains the floor.
+
+## 3. Exact minimum sample size for e=1/10: 30
+
+At the unique maximizing reference r*, m=-d(r-.1) and p=d(r+.1). Define r* algebraically as the unique root near .49822309390343325259 of m' p^2+p' m^2=0. The verifier brackets this root with 80-decimal rational endpoints of opposite signs. The uniqueness proof above makes the root specification unambiguous. The floor is T=mp/(m+p) at r*. Approximate values for communication only:
+
+    r*=.498223093903433...
+    T=.000576170679114...
+    w*=m/(m+p)=.607441457595...
+    g=T m'/m^2=-4.175938545218...
+
+Every exactly attaining finite count policy must have W(r*)=w* and W'(r*)=g. Indeed both constraints bind there, their gap is minimized, and the smooth polynomial must be tangent to the lower and upper bounds at that interior point.
+
+For fixed n and fixed W(r*)=w*, the minimum derivative among all count policies is achieved by choosing the lowest counts first, with at most one fractional coefficient. Proof: W'=sum_s w_s B_s(r*) (s-nr*)/[r*(1-r*)], where B_s is the binomial mass. Minimize the linear expression at fixed total mass w*, subject to individual mass bounds [0,B_s]. The score is strictly increasing in s; transferring chosen mass from a larger score to a smaller unfilled score decreases the derivative. This yields the lower-tail threshold regardless of whether the original policy is monotone. At n=29, this rule chooses all counts below 15, chooses count 15 with probability theta≈.693003329661, and otherwise chooses B. Its minimum derivative is approximately -4.113123879995, strictly larger than required g. Exact outward-rounded rational interval checks prove 0<theta<1 and minSlope29>g. Thus no 29-trial policy attains T; no smaller n can either, by ignoring trials. This is an impossibility for arbitrary randomized policies under the contract, not just thresholds.
+
+For n=30, define L(r)=Pr_r(S<=15), J(r)=Pr_r(S=16), K(r)=Pr_r(S>=17). Set
+    W(r)=L(r)+alpha J(r)+beta K(r).
+Define alpha,beta exactly by the two linear equations W(r*)=w*, W'(r*)=g. The verifier certifies the determinant is nonzero and 0<beta<alpha<1. Numerically alpha≈.1831317649999, beta≈.0101536103147; the displayed rounded numbers are not the exact-attainment policy. Use the algebraic definition.
+
+To prove global feasibility, the two loss residual polynomials T-m_poly(1-W) and T-p_poly W have exact double roots at r*, by the defining equations and F'(r*)=0. Divide each by (r-r*)^2. The verifier encloses the quotient coefficients with outward-rounded rational interval arithmetic and certifies strict positivity of every Bernstein coefficient on [0.28,0.6] for the negative loss and [0.4,0.595] for the positive loss. There m_poly and p_poly equal the true maxima: q_-<.18 and q_+>.695 (elementary square comparisons with sqrt(17)). Outside those windows use monotonic W and global sign bounds -d<=.004, d<=.001261. The verifier checks .004(1-W(.28))<T and .001261 W(.595)<T; the other tails have zero sign maxima. The global bounds are themselves Bernstein-certified. Thus W attains T on the entire continuum, exactly, and the minimum n is 30.
+
+## 4. Reproduction and limitations
+
+Run node code/embodiment_transfer_exact_attainment.js (Node >=18, no dependencies). The verifier uses BigInt endpoints scaled by 10^100 with directed floor/ceiling arithmetic, including for division by negative intervals. The bracket, determinant, weights, lower slope, tails, and quotient positivity checks are exact inequalities. Synthetic division encloses the quotient; the exact zero remainders follow from the algebraic contact equations, not from numerically small residuals. Bernstein positivity implies polynomial positivity on the entire interval; the two quotient checks need one leaf each. Sign-part certificates need 4 and 8 leaves. Native Python/SymPy/SciPy was used for exploratory root/weight/slope calculations only; the final verifier was executed in V8 (14 certified leaves, no assertion failures). Printed decimals are truncated for readability; internal endpoints are used for all comparisons.
+
+Earlier rounded 30-trial policy was only near-optimal; exact equality needs algebraic weights. No proof that implementing finite-precision weights retains exact equality (though arbitrarily tight approximate regret is possible by continuity). No claim of exact minimum n at any other nonsaturated radius, nor of a monotone complete class in general. Native standalone Node execution, formal proof-assistant verification, systematic priority review and independent replication remain outstanding.
+
+## 5. Non-invasive protocol and governance
+
+Use synthetic reference error labels, versioned authorized operational predicates and predeclared transfer radius, comparator, costs and dependence contract. At e=.1 use the common-reference opposite-oracle pair at r* as a negative control; benchmark 29 versus 30 trials and compare rounded versus exact weights with separately reported numerical tolerance. Do not infer the radius or a history-conditional ceiling from reference frequency alone. The 30-trial stopping point refers only to the benchmark minimax-regret objective; additional information may matter for other objectives, individual review, absolute risk or theory testing. No personal data, live AI or human participant experiment, access escalation, or distress-inducing stimulus was used.
+
+Consciousness indicator relevance is distinct from operational measurement reliability. Identity continuity requires a stated operational predicate, not assumed phenomenal continuity. Welfare and moral standing require additional empirical and normative premises. Proposed governance: allow inconclusive assessments, disclose irreducible uncertainty and the objective behind stopping, preserve privacy, human safety, autonomy, individual review and proportionate reversible protections. Randomization allocates audit methods, not moral worth or rights. No legal or phenomenal conclusion follows.
+
+Next: characterize the minimum exact-attainment sample size as e approaches zero and the critical radius, and determine whether monotone count policies always suffice. The contact-slope condition is a necessary lower bound; its sufficiency beyond the explicit e=.1 witness remains unproved. Separately, empirical justification of transfer assumptions should take priority over interpreting the numerical precision as evidence about real AI systems.
