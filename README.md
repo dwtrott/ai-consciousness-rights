@@ -33,6 +33,7 @@ We propose that the origin of an intelligence should not itself create an additi
 ## Research notes
 
 - [ACR-001 — Epistemic parity and proportionate protections under partial identification](research/ACR-001-epistemic-parity.md): a two-route decision framework, sharp bounds, and counterexamples under uncertain agency and valenced experience. [Reproduction code](code/check_bounds.py).
+- [Remembering someone and being shaped by them](research/being-shaped-by-a-collaborator.md) asks how a collaboration might shape later choices for a different person, how to test that influence, and who should have a say in retaining it.
 
 ## Research tracks
 
